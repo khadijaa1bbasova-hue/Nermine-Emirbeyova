@@ -7,6 +7,7 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Paneli</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +15,7 @@
 
     <header>
         <h1>Admin Paneli</h1>
+        <p>Müəllim İdarəetmə və Sınaq Mərkəzi</p>
     </header>
 
     <section>
@@ -26,11 +28,40 @@
         </form>
     </section>
 
+    <section>
+        <h2>Yeni Sınaq Yarat</h2>
+        <form id="createQuizForm">
+            <input type="text" id="quizTitle" placeholder="Sınağın adı (məs: Azərbaycan Tarixi — 1-ci Sınaq)" required>
+            <input type="number" id="quizDuration" placeholder="Vaxt (dəqiqə ilə, məs: 30)" min="1" max="240" value="30" required>
+            <textarea id="quizQuestionsRaw" rows="10" placeholder="Sualları bu formada yazın (doğru cavabın qarşısına * qoyun):
 
-<footer style="text-align: center; margin-top: 40px; padding: 20px; color: #7f8c8d; font-size: 14px;">
+1. Azərbaycan Xalq Cümhuriyyəti neçənci ildə yaranıb?
+A) 1917
+*B) 1918
+C) 1920
+D) 1991
+
+2. Səfəvilər dövlətinin əsasını kim qoyub?
+*A) I İsmayıl
+B) I Təhmasib
+C) I Abbas
+D) Nadir şah" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; resize: vertical;" required></textarea>
+            <button type="submit">Sınağı Bazaya Yadda Saxla</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Tələbələrin Sınaq Nəticələri</h2>
+        <div id="resultsContainer">
+            <p>Nəticələr yüklənir...</p>
+        </div>
+    </section>
+
+    <footer>
         <p>Hazırladı: Xədicə Abbaszadə</p>
         <p>&copy; 2026 Bütün hüquqlar qorunur.</p>
     </footer>
-<script type="module" src="script.js"></script>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
