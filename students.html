@@ -1,28 +1,49 @@
+<script>
+    if (localStorage.getItem("role") !== "student") {
+        window.location.href = "login.html";
+    }
+</script>
 <!DOCTYPE html>
 <html lang="az">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tələbə Paneli</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <h1>Xoş gəlmisiniz!</h1>
+        <h1 id="studentWelcome">Xoş gəlmisiniz!</h1>
+        <p id="timerDisplay" style="margin-top: 8px; font-weight: bold;"></p>
     </header>
 
-    <section>
+    <section id="quizzesSection">
         <h2>Aktiv Sınaqlar</h2>
-        <p>Hazırda aktiv sınaq yoxdur. Müəllimin sınaqları yükləməsini gözləyin.</p>
-        <!-- Gələcəkdə bura sınaq siyahısı əlavə ediləcək -->
+        <div id="quizzesList">
+            <p>Sınaqlar yüklənir...</p>
+        </div>
     </section>
 
-<footer style="text-align: center; margin-top: 40px; padding: 20px; color: #7f8c8d; font-size: 14px;">
+    <section id="activeQuizSection" style="display: none;">
+        <h2 id="activeQuizTitle">Sınaq</h2>
+        <form id="studentQuizForm">
+            <div id="questionsArea"></div>
+            <button type="submit" style="margin-top: 20px;">Sınağı Bitir</button>
+        </form>
+    </section>
+
+    <section id="resultSection" style="display: none;">
+        <h2>Sınaq Nəticəsi</h2>
+        <div id="resultSummary"></div>
+        <button id="backToQuizzesBtn" style="margin-top: 15px;">Sınaq Siyahısına Qayıt</button>
+    </section>
+
+    <footer>
         <p>Hazırladı: Xədicə Abbaszadə</p>
         <p>&copy; 2026 Bütün hüquqlar qorunur.</p>
     </footer>
 
-    </footer>
-<script type="module" src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
